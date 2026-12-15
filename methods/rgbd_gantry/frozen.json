@@ -1,0 +1,22 @@
+{
+  "name": "RGB-D gantry",
+  "suite": "WorkBenchMark simulation",
+  "repository": "WorkBenchMark/dataset",
+  "data": "589b3b930a290e479adf0c2ab0d100e2c96cb915",
+  "robot": "c008edecdee8753ce5b63eecdea647f35759d158",
+  "source_sha256": {
+    "calibration.py": "658fefbd1f7a040b26e01b0bb7c3ea30fe6e470af93c6f5a85bb6162e21239c1",
+    "controller.py": "57e4f18fba34f582a741ebd46b3335a20cd4282d494445557de80e3d37ea1900",
+    "rpc.py": "4e7954f7fb7cd13f55940876f2461965574720d258830e614339905712e4a470",
+    "workcell.py": "5fb623ea53c9046503a64f9316245c1868a04f49cdedd57bd69c84d298cd4f42",
+    "judge.py": "22240f6c76977fb6ace8068ca27608ed0d5511c1c521da07dd10724159ab6c8e",
+    "trial.py": "f03630bf053b14bb9db64c8846e2faa4f8878b1477642756d136deb5dffd1f02",
+    "check_catalog.py": "24f6409fd30ce01525f25cf6bbdfddd41ca13871e06d9a1a380f9d8e911647d7",
+    "evaluate.py": "778d138416c3b60336e51a9d03c9249de20a47666a4101e6bc41c94db9cbaea5"
+  },
+  "evaluation": "All 4 tiers, tasks 001..100 per tier in numeric order. One continuous rollout per task. No retries, omissions or changes of settings. Errors count as failures. One CPU run, Mesa llvmpipe, PRNG unused, PYTHONHASHSEED=0.",
+  "observations": "Target blocks without identifiers and one 1728x896 RGB-D frame with calibration in a separate process. Full actuator command stream computed before execution. Physical association of same-size same-colour parts locked via initial detections before motion. Simulator never passes the setup layout to the controller.",
+  "primary": "Fraction of tasks passing both checks at 0.5 and 1.0 simulated seconds after retreat. All required bodies must pass the external plastic pose scorer at literal offsets, be connected and press-seated. Transfer requires two fingers or more, confirmed release, no robot contact in settlement and penetration <=0.5 mm throughout execution.",
+  "secondary": "Tier means of matched connections, stability violations, planning and wall seconds. Report manufactured offsets of 19.2 mm per layer separately from the 19.1 mm dataset. Assess contacts at both checks with a 50 ms mean upward support force of at least 80% of the brick weight, and instantaneous contact. No aggregate selection between variants.",
+  "output": "One item file and a local trajectory per completed simulation. The first started attempt is retained. No setup files included in public reports."
+}
